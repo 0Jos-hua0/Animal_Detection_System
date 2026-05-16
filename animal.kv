@@ -1,0 +1,97 @@
+#:import dp kivy.metrics.dp
+
+<MainLayout>:
+    orientation: 'vertical'
+    padding: dp(20)
+    spacing: dp(15)
+
+    canvas.before:
+        
+        Rectangle:
+            source: 'bg.jpg'
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: "Animal Detector"
+        font_size: '24sp'
+        color: 1, 1, 1, 1
+        size_hint_y: None
+        height: self.texture_size[1]
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(350)
+        canvas.before:
+            Color:
+                rgba: 0.2, 0.2, 0.2, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Image:
+            color: 0.2, 0.2, 0.2, 0.4  # Match the box background (dark gray)
+            id: camera_feed
+            allow_stretch: True
+            keep_ratio: True
+
+    Label:
+        id: warning_label
+        text: ""
+        font_size: '16sp'
+        color: 1, 0.2, 0.2, 1
+        size_hint_y: None
+        height: dp(30)
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(50)
+        spacing: dp(10)
+
+        Spinner:
+            id: camera_spinner
+            text: "Select Camera"
+            values: []
+            size_hint_x: 0.5
+
+        Button:
+            text: "Start"
+            background_color: 0.2, 0.6, 0.2, 1
+            on_press: root.start_detection()
+
+        Button:
+            text: "Stop"
+            background_color: 0.8, 0.1, 0.1, 1
+            on_press: root.stop_detection()
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(50)
+        spacing: dp(10)
+
+        TextInput:
+            id: email_input
+            hint_text: "Enter Gmail address"
+            multiline: False
+            foreground_color: 1, 1, 1, 1
+            background_color: 0.2, 0.2, 0.2, 1
+            cursor_color: 1, 1, 1, 1
+            font_size: '16sp'
+
+        Button:
+            text: "Update Email"
+            size_hint: None, None
+            size: 200, 50
+            background_normal: ''
+            background_down: ''
+            background_color: 0.2, 0.4, 0.8, 1
+            on_press: root.set_receiver_email()
+            
+            
+            canvas.before:
+                Color:
+                    rgba: self.background_color
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [20]
